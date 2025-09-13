@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <iomanip>  // Для std::fixed и std::setprecision
 
 struct Student {
     std::string name;
@@ -8,6 +9,16 @@ struct Student {
     std::string major;
     double gpa;
 };
+
+// Функция для отображения меню
+void displayMenu() {
+    std::cout << "Меню:\n";
+    std::cout << "1. Добавить студента\n";
+    std::cout << "2. Вывести список студентов\n";
+    std::cout << "3. Показать средний возраст студентов\n";
+    std::cout << "0. Выход\n";
+    std::cout << "Выберите действие: ";
+}
 
 // Функция для добавления студента в базу данных
 void addStudent(std::vector<Student>& database) {
@@ -27,6 +38,11 @@ void addStudent(std::vector<Student>& database) {
 
 // Функция для вывода всех студентов из базы данных
 void displayStudents(const std::vector<Student>& database) {
+    if (database.empty()) {
+        std::cout << "База данных пуста.\n\n";
+        return;
+    }
+
     std::cout << "Список студентов:\n";
     for (const Student& student : database) {
         std::cout << "Имя: " << student.name << "\n";
@@ -34,6 +50,20 @@ void displayStudents(const std::vector<Student>& database) {
         std::cout << "Специальность: " << student.major << "\n";
         std::cout << "Средний балл: " << student.gpa << "\n\n";
     }
+}
+
+// Функция для подсчета среднего возраста студентов
+double calculateAverageAge(const std::vector<Student>& database) {
+    if (database.empty()) {
+        return 0.0;
+    }
+
+    int totalAge = 0;
+    for (const Student& student : database) {
+        totalAge += student.age;
+    }
+
+    return static_cast<double>(totalAge) / database.size();
 }
 
 int main() {
@@ -55,6 +85,17 @@ int main() {
             case 2:
                 displayStudents(database);
                 break;
+            case 3: {
+                if (database.empty()) {
+                    std::cout << "База данных пуста. Невозможно вычислить средний возраст.\n\n";
+                }
+                else {
+                    double averageAge = calculateAverageAge(database);
+                    std::cout << "Средний возраст студентов: " << std::fixed
+                        << std::setprecision(1) << averageAge << " лет\n\n";
+                }
+                break;
+            }
             case 0:
                 std::cout << "Выход из программы.\n";
                 break;
