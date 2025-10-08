@@ -2,19 +2,23 @@
 #include <vector>
 #include <string>
 
-struct Student {
-    std::string name;
-    int age;
-    std::string major;
-    double gpa;
-};
-
 void addStudent(std::vector<Student>& database, const Student& student) {
     database.push_back(student);
 }
 
 int countStudents(const std::vector<Student>& database) {
     return static_cast<int>(database.size());
+}
+
+// Функция для вывода всех студентов из базы данных
+void displayStudents(const std::vector<Student>& database) {
+    std::cout << "Список студентов:\n";
+    for (const Student& student : database) {
+        std::cout << "Имя: " << student.name << "\n";
+        std::cout << "Возраст: " << student.age << "\n";
+        std::cout << "Специальность: " << student.major << "\n";
+        std::cout << "Средний балл: " << student.gpa << "\n\n";
+    }
 }
 
 // Юнит-тесты функций addStudent и countStudents
