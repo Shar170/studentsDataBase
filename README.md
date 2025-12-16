@@ -1,0 +1,2 @@
+[![codecov](https://codecov.io/github/Gergov00/studentsDataBase/graph/badge.svg?token=5JCTNOQ166)](https://codecov.io/github/Gergov00/studentsDataBase)
+[![C++ CI with gcovr](https://github.com/Gergov00/studentsDataBase/actions/workflows/ci.yml/badge.svg)](https://github.com/Gergov00/studentsDataBase/actions/workflows/ci.yml)
