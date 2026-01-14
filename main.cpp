@@ -1,40 +1,9 @@
+#include "student.h"
 #include <iostream>
 #include <vector>
 #include <string>
-
-struct Student {
-    std::string name;
-    int age;
-    std::string major;
-    double gpa;
-};
-
-// Функция для добавления студента в базу данных
-void addStudent(std::vector<Student>& database) {
-    Student student;
-    std::cout << "Введите имя студента: ";
-    std::cin >> student.name;
-    std::cout << "Введите возраст студента: ";
-    std::cin >> student.age;
-    std::cout << "Введите специальность студента: ";
-    std::cin >> student.major;
-    std::cout << "Введите средний балл студента: ";
-    std::cin >> student.gpa;
-
-    database.push_back(student);
-    std::cout << "Студент добавлен в базу данных.\n";
-}
-
-// Функция для вывода всех студентов из базы данных
-void displayStudents(const std::vector<Student>& database) {
-    std::cout << "Список студентов:\n";
-    for (const Student& student : database) {
-        std::cout << "Имя: " << student.name << "\n";
-        std::cout << "Возраст: " << student.age << "\n";
-        std::cout << "Специальность: " << student.major << "\n";
-        std::cout << "Средний балл: " << student.gpa << "\n\n";
-    }
-}
+#include <algorithm> 
+#include <vector>
 
 int main() {
     std::vector<Student> database;
@@ -44,9 +13,12 @@ int main() {
         std::cout << "Меню:\n";
         std::cout << "1. Добавить студента\n";
         std::cout << "2. Вывести список студентов\n";
+        // Добавленный пункт - 3
+        std::cout << "3. Вывести список студентов в алфавитном порядке\n";
         std::cout << "0. Выход\n";
         std::cout << "Выберите действие: ";
         std::cin >> choice;
+        printSeparator();
 
         switch (choice) {
             case 1:
@@ -54,6 +26,10 @@ int main() {
                 break;
             case 2:
                 displayStudents(database);
+                break;
+            // Добавленный кейс
+            case 3:
+                displayStudentsSorted(database);
                 break;
             case 0:
                 std::cout << "Выход из программы.\n";
